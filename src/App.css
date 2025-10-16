@@ -1,38 +1,260 @@
-.App {
-  text-align: center;
+/* App.css
+   Thiết kế lại giao diện: soft-ui, responsive, camera/webcam đẹp hơn
+*/
+
+/* Variables */
+:root{
+  --bg-1: #fff7f9;
+  --bg-2: #fff;
+  --accent-1: #ff5878; /* rose/pink */
+  --accent-2: #8b5cf6; /* purple */
+  --muted: #7b8794;
+  --card-shadow: 0 10px 30px rgba(16,24,40,0.06);
+  --glass: rgba(255,255,255,0.6);
+  --glass-strong: rgba(255,255,255,0.85);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --soft-border: 1px solid rgba(15,23,42,0.06);
+  --max-width: 1100px;
+  --accent-gradient: linear-gradient(135deg,var(--accent-1),#ff7ab6 45%, var(--accent-2));
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Base */
+html,body,#root{
+  height:100%;
+}
+body{
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,#fff5f7 0%, #fff 60%);
+  color: #0f172a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  margin:0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Page container */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+/* Header */
+header {
+  padding: 18px 16px;
+  background: var(--accent-gradient);
   color: white;
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  position: relative;
+  overflow:visible;
+}
+header .container{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+header h1{
+  font-weight:800;
+  letter-spacing: -0.02em;
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+header p { opacity:0.95; font-size:13px; margin:0; }
+
+/* Hero card (home) */
+.hero {
+  padding: 36px;
+  border-radius: 22px;
+  box-shadow: var(--card-shadow);
+  background: linear-gradient(180deg,var(--bg-1), var(--bg-2));
+  border: var(--soft-border);
 }
 
-.App-link {
-  color: #61dafb;
+/* Grid of actions */
+.grid {
+  display:grid;
+  gap:20px;
+}
+@media(min-width:768px){
+  .grid.md\:grid-cols-3 {
+    grid-template-columns: repeat(3,1fr);
+  }
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Fancy button styles override (utility classes still used) */
+button[class*="group"] {
+  transition: transform .22s ease, box-shadow .22s ease;
+  will-change: transform;
 }
+button:active{ transform: translateY(1px) }
+
+/* Primary big card-button variant */
+.btn-card {
+  padding: 2.2rem 1.25rem;
+  border-radius: 16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:12px;
+  cursor:pointer;
+  border:none;
+  outline:none;
+}
+.btn-card .icon {
+  width:64px; height:64px; display:flex; align-items:center; justify-content:center;
+  background: rgba(255,255,255,0.06);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(139,92,246,0.08);
+}
+
+/* Webcam / camera area */
+.bg-white\/90 {
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.98));
+}
+.webcam-wrapper {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: var(--soft-border);
+  box-shadow: var(--card-shadow);
+  background: #000; /* fallback while video loads */
+}
+
+/* Make webcam/video responsive with fixed aspect (4:3) */
+.webcam-wrapper::before{
+  content:"";
+  display:block;
+  padding-top: 75%; /* 4:3 aspect ratio (3/4 = 75%) */
+}
+.webcam-wrapper > video,
+.webcam-wrapper > img,
+.webcam-wrapper > canvas,
+.webcam-wrapper > .react-webcam {
+  position: absolute;
+  top:0; left:0; width:100%; height:100%;
+  object-fit: cover;
+}
+
+/* Ensure webcam element z-index below overlay canvas */
+.webcam-wrapper video,
+.webcam-wrapper .react-webcam {
+  z-index: 10;
+}
+
+/* Canvas overlay styling */
+canvas {
+  z-index: 20;
+  pointer-events: none;
+  mix-blend-mode: normal;
+}
+
+/* Camera controls bottom bar */
+.camera-controls {
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
+}
+
+/* Small rounded icon buttons */
+.icon-btn {
+  width:56px;
+  height:56px;
+  border-radius:12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--glass-strong);
+  box-shadow: 0 8px 20px rgba(2,6,23,0.06);
+  border: 1px solid rgba(15,23,42,0.04);
+}
+
+/* Primary action bigger */
+.action-primary {
+  padding: 12px 26px;
+  border-radius: 14px;
+  background: var(--accent-gradient);
+  color: white;
+  font-weight:800;
+  box-shadow: 0 14px 36px rgba(255,88,120,0.14);
+  border: none;
+}
+
+/* Secondary / ghost */
+.action-ghost {
+  background: rgba(255,255,255,0.85);
+  color: var(--accent-1);
+  border:1px solid rgba(255,88,120,0.12);
+  font-weight:700;
+}
+
+/* Overlay info boxes (detections / FPS) */
+.info-badge {
+  background: rgba(2,6,23,0.7);
+  color:#fff;
+  padding:10px 14px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.18);
+  backdrop-filter: blur(6px);
+}
+
+/* Result cards */
+.card {
+  background: linear-gradient(180deg, #ffffff, #fbfbfd);
+  border-radius: 14px;
+  padding: 18px;
+  border: var(--soft-border);
+  box-shadow: var(--card-shadow);
+}
+
+/* Modal / dialog */
+.fixed.inset-0.bg-black\/60 {
+  backdrop-filter: blur(6px);
+}
+.modal {
+  max-width: 520px;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Footer */
+footer {
+  margin-top: 34px;
+  padding: 20px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Small utilities */
+.rounded-3xl { border-radius: 22px; }
+.shadow-2xl { box-shadow: 0 18px 50px rgba(16,24,40,0.08); }
+.bg-white\/95 { background: rgba(255,255,255,0.95); }
+
+/* Scrollbar inside panels */
+.max-h-96::-webkit-scrollbar { width:8px; }
+.max-h-96::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.08); border-radius:999px; }
+
+/* Responsive tweaks */
+@media(max-width:640px){
+  header .container { gap:10px; flex-direction:column; align-items:flex-start; }
+  .hero { padding: 22px; }
+  .btn-card { padding:18px; }
+  .action-primary { padding: 10px 18px; }
+}
+
+/* Accessibility focus */
+button:focus { outline: 3px solid rgba(139,92,246,0.14); outline-offset: 2px; }
+
+/* Small polish: animate pulse for accent */
+@keyframes soft-pulse {
+  0% { transform: scale(1); opacity:1; }
+  50% { transform: scale(1.02); opacity:0.92; }
+  100% { transform: scale(1); opacity:1; }
+}
+.pulse-soft { animation: soft-pulse 3s infinite; }
